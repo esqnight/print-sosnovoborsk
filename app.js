@@ -1,28 +1,33 @@
 'use strict';
 const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const posters=['river','bloom','form'],titles=['Сибирь','Цвети','Форма'];
+const frames=['fan','cards','books'],titles=['Палитра печати','Визитки','Каталоги'];
 let active=0,uploaded=false;
+const front=$('#front'),hero=$('.mast'),shine=$('#shine'),light=shine.getContext('2d');
+const gradient=light.createRadialGradient(910,240,0,910,240,375);
+gradient.addColorStop(0,'#fff5dc14');gradient.addColorStop(1,'#ffffff00');
+light.fillStyle=gradient;light.fillRect(0,0,1200,650);
 function rotate(step){
- active=(active+step+3)%3;
- all('.stack img').forEach((img,i)=>{
- const j=(active+2-i)%3;img.src='media/'+posters[j]+'.svg';img.alt=i===2?'Постер «'+titles[j]+'»':'';
- });
- $('#number').textContent='0'+(active+1)+' / 03';
- if(motion)$('#front').animate([{opacity:0},{opacity:1}],{duration:270});
- if(!uploaded)sample();
+ active=(active+step+frames.length)%frames.length;
+ front.src='media/'+frames[active]+'.webp';front.alt=titles[active];
+ $('#number').textContent='0'+(active+1)+' / 03';$('#legend').textContent=titles[active];
+ if(motion)front.animate([{opacity:.34},{opacity:1}],{duration:320});
 }
 $('#prev').onclick=()=>rotate(-1);$('#next').onclick=()=>rotate(1);
 if(motion){
- for(const el of [$('.stage'),...all('.catalog button')]){
- const node=el.querySelector('.stack,.art');
- el.onpointermove=e=>{if(e.pointerType!=='mouse')return;const r=el.getBoundingClientRect();
- node.style.setProperty('--x',(.5-(e.clientY-r.top)/r.height)*12+'deg');node.style.setProperty('--y',((e.clientX-r.left)/r.width-.5)*14+'deg')};
- el.onpointerleave=()=>node.removeAttribute('style');
+ let x=0,y=0,tx=0,ty=0,frame=0;
+ function move(){
+ x+=(tx-x)*.1;y+=(ty-y)*.1;
+ front.style.transform='translate3d('+x+'px,'+y+'px,0) scale(1.025)';
+ shine.style.transform='translate('+(-x*3)+'px,'+(-y*3)+'px)';
+ frame=Math.abs(tx-x)+Math.abs(ty-y)>.025?requestAnimationFrame(move):0;
  }
+ function point(a,b){tx=a;ty=b;if(!frame)move()}
+ hero.onpointermove=e=>{if(e.pointerType==='mouse'){const r=hero.getBoundingClientRect();point(((e.clientX-r.left)/r.width-.5)*15,((e.clientY-r.top)/r.height-.5)*10)}};
+ hero.onpointerleave=()=>point(0,0);
 }
 const canvas=$('#photo'),ctx=canvas.getContext('2d'),format=$('#format'),zoom=$('#zoom'),file=$('#file');
-let src=null,landscape=false,cover=true,x=0,y=0,drag=null,rev=0;
+let src=null,landscape=false,cover=false,x=0,y=0,drag=null,rev=0;
 function dimensions(){
  const pair=format.value.split(' × ').map(Number);
  return landscape?pair.reverse():pair;
@@ -40,8 +45,8 @@ function paint(){
  x=clamp(x,Math.max(0,(dx/a-1)/2));y=clamp(y,Math.max(0,(dy/b-1)/2));
  ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
  ctx.drawImage(src,((a-dx)/2+x*a)*k,((b-dy)/2+y*b)*k,dx*k,dy*k);
- $('#dims').textContent=a+' × '+b+' см · '+(uploaded?src.naturalWidth+' × '+src.naturalHeight+' px':'пример');
- $('#quality').textContent=uploaded?ppi+' PPI · '+(ppi>=300?'Хорошая детализация по числу пикселей.':ppi>=180?'Проверьте мелкие детали перед печатью.':'Для большей чёткости попробуйте меньший формат.'):'Для оценки разрешения выберите своё фото.';
+ $('#dims').textContent=a+' × '+b+' см · '+(uploaded?src.naturalWidth+' × '+src.naturalHeight+' px':'образец');
+ $('#quality').textContent=uploaded?ppi+' PPI · '+(ppi>=300?'Хорошая детализация по числу пикселей.':ppi>=180?'Проверьте мелкие детали перед печатью.':'Для большей чёткости попробуйте меньший формат.'):'Загрузите свой снимок для оценки разрешения.';
 }
 function reset(){x=y=0;zoom.value=100;paint()}
 function load(url,real){
@@ -51,20 +56,20 @@ function load(url,real){
  if(id!==rev)return;
  src=img;uploaded=real;landscape=img.naturalWidth>img.naturalHeight;
  $('#privacy').textContent=real?'Фото открыто на этом устройстве. На сервер оно не отправляется.':'JPG, PNG или WebP. Изображение остаётся на устройстве.';
- reset();
+ mode(false);
  };
  img.onerror=()=>{if(real)URL.revokeObjectURL(url);if(id===rev)$('#privacy').textContent='Не удалось открыть изображение. Выберите другой файл.'};
  img.src=url;
 }
-function sample(){file.value='';load('media/'+posters[active]+'.svg',false)}
-sample();$('#sample').onclick=sample;
+function sample(){file.value='';load('media/sample.webp',false)}
+mode(false);sample();$('#sample').onclick=sample;
 file.onchange=()=>{
  const f=file.files[0];if(!f)return;
  if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>40*1024*1024){$('#privacy').textContent='Выберите JPG, PNG или WebP до 40 МБ.';return}
  load(URL.createObjectURL(f),true);
 };
 function mode(fill){
- cover=fill;$('#fill').setAttribute('aria-pressed',String(fill));$('#fit').setAttribute('aria-pressed',String(!fill));zoom.disabled=!fill;reset();
+ cover=fill;$('#fill').setAttribute('aria-pressed',String(fill));$('#fit').setAttribute('aria-pressed',String(!fill));zoom.disabled=!fill;zoom.parentElement.hidden=!fill;reset();
 }
 $('#fill').onclick=()=>mode(true);$('#fit').onclick=()=>mode(false);
 $('#turn').onclick=()=>{landscape=!landscape;reset()};format.onchange=reset;zoom.oninput=paint;

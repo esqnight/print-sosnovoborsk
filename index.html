@@ -2,42 +2,41 @@
 <html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Центр печати №1 — фотопечать и полиграфия в Сосновоборске</title>
-<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f6f3eb">
-<link rel="icon" href="media/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@600;700;800;900&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
-<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js"></script></head>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0e1012">
+<link rel="preload" as="image" href="media/fan.webp"><link rel="icon" href="media/logo.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script></head>
 <body id="top">
-<header class="wrap"><a class="brand" href="#top"><img src="media/logo.svg" width="42" height="42" alt="">Центр печати №1</a>
-<nav><a href="#services">Услуги</a><a href="#preview">Проверить фото</a><a href="#order">Заказ</a><a href="#contacts">Контакты</a></nav>
-<a class="button black" href="https://vk.me/epechat24" target="_blank" rel="noopener">Написать в VK <i>↗</i></a><button id="burger" aria-expanded="false" aria-label="Меню">☰</button></header>
-<main>
-<section class="hero wrap"><div class="copy"><div class="eyebrow"><span class="cross"></span> Сосновоборск &nbsp; / &nbsp; Дом быта</div>
-<h1>Из файла<br>в <em>тираж.</em></h1>
-<p>Печать в Сосновоборске. От снимков для семейного альбома до визиток, вывесок и мерча для вашей команды.</p>
-<div class="row"><a class="button" href="#order">Собрать заказ <i>↘</i></a><a class="under" href="#preview">Проверить фото ↓</a></div></div>
-<div class="stage"><div class="stack"><img src="media/form.svg" alt=""><img src="media/bloom.svg" alt=""><img src="media/river.svg" alt="Постер «Сибирь» с Енисеем и таёжными горами" id="front" fetchpriority="high"></div>
-<div class="sticker" aria-hidden="true">Печать<br>на Енисее<span>✳</span></div>
-<div class="switch"><button id="prev" aria-label="Назад">←</button><small id="number" aria-live="polite">01 / 03</small><button id="next" aria-label="Вперёд">→</button></div></div></section>
-<div class="strip"><div class="wrap"><span>Фотопечать</span><span>Полиграфия</span><span>Сувениры</span><span>Наружная реклама</span><span class="inks"><b></b><b></b><b></b><b></b></span></div></div>
-<section class="wrap block" id="services"><div class="row between"><h2>Что печатаем</h2><a class="under" href="https://vk.ru/epechat24" target="_blank" rel="noopener">Работы центра в VK ↗</a></div>
+<div class="mast">
+<header class="wrap"><a class="brand" href="#top"><img src="media/logo.svg" width="38" height="38" alt="">Центр печати №1</a>
+<nav id="menu"><a href="#services">Услуги</a><a href="#preview">Проверить фото</a><a href="#order">Заказ</a><a href="#contacts">Контакты</a></nav>
+<a class="phone" href="tel:+79135894038">+7 913 589-40-38</a>
+<a class="button outline" href="https://vk.me/epechat24" target="_blank" rel="noopener">Написать в VK <i>↗</i></a><button id="burger" aria-controls="menu" aria-expanded="false" aria-label="Меню">☰</button></header>
+<section class="hero wrap">
+<div class="visual"><img id="front" src="media/fan.webp" fetchpriority="high" alt="Веер образцов цвета для печати"><canvas id="shine" width="1200" height="650" aria-hidden="true"></canvas></div>
+<div class="copy"><div class="eyebrow">Сосновоборск &nbsp; / &nbsp; Дом быта</div>
+<h1>Полиграфия<br>и фотопечать</h1>
+<p>Печатаем фотографии, визитки и буклеты. Наносим логотипы на одежду и сувениры, изготавливаем вывески и таблички.</p>
+<div class="row"><a class="button" href="#order">Запросить расчёт <i>↗</i></a><a class="under" href="#preview">Проверить фото ↓</a></div></div>
+<div class="controlsRow"><div class="switch"><button id="prev" aria-label="Назад">←</button><button id="next" aria-label="Вперёд">→</button><small id="number">01 / 03</small></div><span id="legend" aria-live="polite">Палитра печати</span></div></section></div>
+<main><section class="wrap block" id="services"><div class="row between"><h2>Услуги центра</h2><a class="under" href="https://vk.ru/epechat24" target="_blank" rel="noopener">Работы центра в VK ↗</a></div>
 <div class="catalog">
-<button data-index="0"><span class="art"><img src="media/river.svg" alt=""></span><strong>Фото и холсты</strong>Снимки, фотохолсты, постеры</button>
-<button data-index="1"><span class="art"><span class="business">форма<span>ДИЗАЙН &nbsp;/&nbsp; БЮРО</span></span></span><strong>Для бизнеса</strong>Визитки, листовки, буклеты</button>
-<button data-index="2"><span class="art"><span class="mug">✿</span></span><strong>Подарки и одежда</strong>Кружки, сувениры, принты на ткани</button>
-<button data-index="3"><span class="art"><span class="sign">Лесная&nbsp; | &nbsp;12</span></span><strong>Вывески и таблички</strong>Баннеры, наклейки, адресные знаки</button>
-</div><p class="note">На странице показаны авторские иллюстрации для примера печати.</p></section>
+<button data-index="0"><small>01</small><strong>Фотопечать</strong><span>Фотографии, холсты, постеры</span><i>↘</i></button>
+<button data-index="1"><small>02</small><strong>Полиграфия</strong><span>Визитки, листовки, буклеты</span><i>↘</i></button>
+<button data-index="2"><small>03</small><strong>Сувениры</strong><span>Печать на кружках, одежде и подарках</span><i>↘</i></button>
+<button data-index="3"><small>04</small><strong>Наружная реклама</strong><span>Вывески, баннеры, наклейки, таблички</span><i>↘</i></button></div></section>
 <section class="lab" id="preview"><div class="wrap block">
-<div class="eyebrow"><span class="cross"></span> Фотолаборатория</div><h2>Что войдёт в кадр?</h2>
-<p>Примерьте снимок к размеру бумаги. Двигайте изображение внутри рамки, чтобы сохранить в кадре всё важное.</p>
+<div class="eyebrow">Проверка файла</div><h2>Фото перед печатью</h2>
+<p>Выберите размер отпечатка. В режиме «Заполнить» края могут обрезаться. Сдвиньте фото мышью или пальцем, чтобы выбрать нужную часть.</p>
 <div class="split"><div class="board"><canvas width="800" height="1200" id="photo" aria-label="Предпросмотр кадрирования" tabindex="0"></canvas><small id="dims"></small></div>
-<div class="controls"><div class="row"><label for="file" class="button">Выбрать фото <i>↑</i></label><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><button id="sample" class="under">Взять постер</button></div>
+<div class="controls"><div class="row"><label for="file" class="button">Выбрать фото <i>↑</i></label><input id="file" type="file" accept="image/png,image/jpeg,image/webp"><button id="sample" class="under">Сбросить фото</button></div>
 <p class="note" id="privacy">JPG, PNG или WebP. Изображение остаётся на устройстве.</p>
 <label>Размер в сантиметрах<select id="format"><option>10 × 15</option><option>13 × 18</option><option>15 × 21</option><option>20 × 30</option><option>30 × 40</option><option>30 × 45</option></select></label>
-<div class="row modes"><button aria-pressed="true" id="fill">Заполнить</button><button aria-pressed="false" id="fit">С полями</button><button id="turn">↻ Формат</button></div>
+<div class="row modes"><button aria-pressed="false" id="fill">Заполнить</button><button aria-pressed="true" id="fit">С полями</button><button id="turn">Повернуть лист</button></div>
 <label>Масштаб<input id="zoom" type="range" min="100" max="300" value="100" step="1"></label>
 <div id="quality" aria-live="polite"></div><button id="use" class="under">Добавить формат в заказ ↘</button>
 </div></div></div></section>
-<section class="wrap block split briefing" id="order"><div><div class="eyebrow"><span class="cross"></span> Заявка на расчёт</div><h2>Один заказ,<br>разные <em>тиражи.</em></h2>
+<section class="wrap block split briefing" id="order"><div><div class="eyebrow"><span class="cross"></span> Тираж и сроки</div><h2>Расчёт заказа</h2>
 <p>Можно собрать несколько позиций и отправить их одним сообщением. Центр уточнит стоимость и срок изготовления.</p>
 <div class="tip">Если проверяли фото, приложите оригинал в переписке. Предпросмотр помогает выбрать формат, но не меняет исходный файл.</div></div>
 <div class="paper"><h3>Лист заказа</h3><div id="list"></div><button class="under" id="add">+ Ещё позиция</button>
@@ -54,6 +53,6 @@
 <details><summary>Как узнать цену и дату готовности?</summary>Отправьте лист заказа в сообщения центра. Дождитесь ответа сотрудника и согласуйте макет, стоимость и срок до печати.</details></div></section>
 </main>
 <footer id="contacts"><div class="wrap block"><div class="split"><div><div class="eyebrow"><span class="cross"></span> Сосновоборск</div><h2>Дом быта</h2><p>Ул. Ленинского Комсомола, 21</p><a class="under" href="https://yandex.ru/maps/?text=Сосновоборск%20Ленинского%20Комсомола%2021" target="_blank" rel="noopener">На карте ↗</a></div><div><a class="tel" href="tel:+79135894038">+7 913 589-40-38</a><a class="button" href="https://vk.me/epechat24">Написать в VK <i>↗</i></a></div></div>
-<div class="row between end"><span>Независимый проект о центре печати. <a href="https://vk.ru/epechat24">Официальная группа ↗</a></span><a href="#top">Наверх ↑</a></div></div></footer>
+<div class="row between end"><span>Независимый проект о центре печати. На первом экране — 3D-визуализации. <a href="https://vk.ru/epechat24">Официальная группа ↗</a></span><a href="#top">Наверх ↑</a></div></div></footer>
 <dialog aria-labelledby="modal"><button id="close" aria-label="Закрыть">×</button><h3 id="modal">Запрос в центр печати</h3><p>Скопируйте текст и вставьте в диалог. Файлы прикрепите отдельно.</p><textarea id="result" aria-label="Текст запроса" rows="9"></textarea><div class="row"><button id="copy" class="button">Скопировать</button><a class="under" href="https://vk.me/epechat24" target="_blank" rel="noopener">Открыть VK ↗</a></div><p id="status" role="status"></p></dialog>
 </body></html>
